@@ -75,14 +75,14 @@ Json Service::createOrder(
   }
 
   int payQf = 0;
-  long long qf = 0;
+  int64_t qf = 0;
   if (!parseInt64(setting("payQf"), qf) || (qf != 1 && qf != 2))
     return jError("价格区分方式未正确配置");
   payQf = static_cast<int>(qf);
 
   int timeOut = 0;
   {
-    long long to = 0;
+    int64_t to = 0;
     if (!parseInt64(setting("close"), to) || to <= 0)
       return jError("订单有效期未正确配置");
     timeOut = static_cast<int>(to);
@@ -343,7 +343,7 @@ Json Service::getState(const std::string &t, const std::string &sign) {
 
 Json Service::buildOrderResponse(const Order &o) {
   std::string timeoutRaw = setting("close");
-  long long timeOut = 0;
+  int64_t timeOut = 0;
   if (!parseInt64(timeoutRaw, timeOut)) return jError("订单有效期未配置");
 
   CreateOrderRes r;
