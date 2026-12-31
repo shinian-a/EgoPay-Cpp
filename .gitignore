@@ -1,0 +1,14 @@
+# 构建产物
+build/
+*.exe
+*.obj
+*.lib
+*.dll
+
+# 运行时数据（含密钥/订单，严禁提交）
+egopay-data.json
+test-data.json
+
+# 其他
+.vscode/
+.idea/
